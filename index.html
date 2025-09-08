@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share Location</title>
+</head>
+<body>
+  <h2>Click to Share Your Location</h2>
+  <button onclick="getLocation()">📍 Share Now</button>
+  <p id="status"></p>
+
+  <script>
+    const scriptURL = "YOUR_GOOGLE_SCRIPT_URL";
+
+    function getLocation() {
+      const status = document.getElementById("status");
+      if (navigator.geolocation) {
+        status.innerText = "Requesting location…";
+        navigator.geolocation.getCurrentPosition(function(pos) {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lon = pos.coords.longitude.toFixed(6);
+
+          // send to Google Sheet
+          fetch(`${scriptURL}?lat=${lat}&lon=${lon}`);
+
+          status.innerText = `Location sent ✅ Latitude: ${lat}, Longitude: ${lon}`;
+        }, function(err) {
+          status.innerText = "Permission denied or error.";
+        });
+      } else {
+        status.innerText = "Geolocation not supported.";
+      }
+    }
+  </script>
+</body>
+</html>
